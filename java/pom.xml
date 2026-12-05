@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      Java runner of the KeyVault component test (keymaster-wks Mission 54).
+
+      It tests KeyVault implementations through the KeyVault interface only,
+      and takes every implementation BY COORDINATE: a released version from
+      the Maven repository (today ~/.m2), never a SNAPSHOT, never a source
+      tree. There is deliberately no <module> or path link to keyvault.
+    -->
+    <groupId>club.dwdc.keyvault</groupId>
+    <artifactId>keyvault-cmp-test</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>21</maven.compiler.release>
+
+        <!-- The candidates under test: released versions only. -->
+        <keyvault.version>0.6.0</keyvault.version>
+
+        <junit.version>5.13.1</junit.version>
+        <surefire.version>3.5.2</surefire.version>
+        <bouncycastle.version>1.80</bouncycastle.version>
+        <bitcoinj.version>0.18-dwdc.1</bitcoinj.version>
+        <jackson.version>2.17.2</jackson.version>
+
+        <!-- Where the runner finds the core (cases and expected values). -->
+        <core.dir>${project.basedir}/../core</core.dir>
+    </properties>
+
+    <dependencies>
+        <!-- Candidate: the Java implementation of the KeyVault API. -->
+        <dependency>
+            <groupId>club.dwdc</groupId>
+            <artifactId>club.dwdc.keyvault.core</artifactId>
+            <version>${keyvault.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>club.dwdc</groupId>
+            <artifactId>club.dwdc.keyvault.nostr</artifactId>
+            <version>${keyvault.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Oracles: libraries outside KeyVault that check its results. -->
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcprov-jdk15to18</artifactId>
+            <version>${bouncycastle.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.bitcoinj</groupId>
+            <artifactId>bitcoinj-core</artifactId>
+            <version>${bitcoinj.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Reading the core. -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${surefire.version}</version>
+                <configuration>
+                    <systemPropertyVariables>
+                        <core.dir>${core.dir}</core.dir>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
