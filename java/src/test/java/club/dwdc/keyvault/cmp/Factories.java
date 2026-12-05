@@ -12,6 +12,6 @@ public final class Factories {
     }
 
     public static List<KeyVaultFactory> all() {
-        return List.of(new JavaKeyVaultFactory());
+        return List.of(new JavaKeyVaultFactory(), new RustKeyVaultFactory());
     }
 }

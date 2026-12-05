@@ -1,6 +1,6 @@
 [package]
 name = "keyvault-cmp-test"
-version = "0.2.0-dev"
+version = "0.2.0"
 edition = "2021"
 description = "Rust runner of the KeyVault component test: replays the core through the Rust API"
 license = "GPL-3.0-only"

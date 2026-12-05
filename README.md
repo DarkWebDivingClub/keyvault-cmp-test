@@ -20,7 +20,7 @@ runner:
 | Binding | Used by | Runner | Candidate |
 |---|---|---|---|
 | Java API, `Bip32KeyVault` | KeyMaster desktop, Android | `java/` | `club.dwdc:club.dwdc.keyvault.core:0.6.0` |
-| Java API, `RustKeyVault` (JNI) | Android, if the vault is swapped | `java/` | `club.dwdc.keyvault.rust:0.6.0` (Mission 54.2) |
+| Java API, `RustKeyVault` (JNI) | Android, if the vault is swapped | `java/` | `club.dwdc:club.dwdc.keyvault.rust:0.6.0` (repo `keyvault-rs-jni`) |
 | Rust API, `keyvault` crate | Prime app, Rust consumers | `rust/` | `keyvault = "=0.6.0"` from the registry `local` |
 | Rust API on KeyOS | Passport Prime | device app | Mission 55 |
 
@@ -35,7 +35,7 @@ rust/    Cargo runner: replays core/ through the Rust API (54.2)
 ## Running
 
 ```sh
-cd java && mvn test                       # every test, every Java-API factory
+cd java && mvn test                       # every test, both Java-API factories: 219
 cd java && mvn test -Dcore.write=true     # also regenerate core/ (see core/README.md)
 cd rust && cargo test --release           # replay core/ through the Rust API
 ```
@@ -44,6 +44,10 @@ The Rust candidate comes from the Cargo registry named `local` (see
 `~/crate-registry/README.md` on the development host, until the area has
 an artifact registry); `rust/Cargo.lock` pins its checksum. The runner
 reports `core: 9516 cases, 650 run, 0 differ` with `--nocapture`.
+
+Every Java-runner test that takes a `KeyVaultFactory` runs once for
+`java` (`Bip32KeyVault`) and once for `rust-jni` (`RustKeyVault`); the
+oracles and the core writer use no factory and run once.
 
 The Java candidates come from the Maven repository by coordinate (today
 the local `~/.m2`). On 2026-12-05 the `0.6.0` jars there were rebuilt from

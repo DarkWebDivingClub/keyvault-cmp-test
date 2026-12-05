@@ -14,7 +14,7 @@
     -->
     <groupId>club.dwdc.keyvault</groupId>
     <artifactId>keyvault-cmp-test</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
     <packaging>jar</packaging>
 
     <properties>
@@ -55,6 +55,14 @@
                     <artifactId>bcprov-jdk18on</artifactId>
                 </exclusion>
             </exclusions>
+        </dependency>
+
+        <!-- Candidate: the Rust implementation behind the Java API (keyvault-rs-jni). -->
+        <dependency>
+            <groupId>club.dwdc</groupId>
+            <artifactId>club.dwdc.keyvault.rust</artifactId>
+            <version>${keyvault.version}</version>
+            <scope>test</scope>
         </dependency>
 
         <!-- Oracles: libraries outside KeyVault that check its results. -->
