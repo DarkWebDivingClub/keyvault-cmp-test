@@ -9526,6 +9526,7 @@
 {"seed": "alice", "alg": 2, "fn": 3, "option": 0, "path": [2147483692, 2147484888, 4102752873, 2147483652, 2147483648], "payload": "056b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296", "status": 5, "data": null, "chain_code": null, "label": "invalid point p-256 prefix"},
 {"seed": "alice", "alg": 0, "fn": 3, "option": 0, "path": [2147483692, 2147484885, 4102752873, 2147483648, 2147483648], "payload": "0000000000000000000000000000000000000000000000000000000000000005", "status": 5, "data": null, "chain_code": null, "label": "invalid point secp256k1 x-only"},
 {"seed": "alice", "alg": 0, "fn": 3, "option": 0, "path": [2147483692, 2147484885, 4102752873, 2147483648, 2147483648], "payload": "040000000000000000000000000000000000000000000000000000000000000000", "status": 5, "data": null, "chain_code": null, "label": "invalid point secp256k1 prefix"},
-{"seed": "alice", "alg": 1, "fn": 3, "option": 0, "path": [2147483692, 2147484887, 4102752873, 2147483650, 2147483648], "payload": "0000000000000000000000000000000000000000000000000000000000000000", "status": 5, "data": null, "chain_code": null, "label": "invalid point x25519 u=0"}
+{"seed": "alice", "alg": 1, "fn": 3, "option": 0, "path": [2147483692, 2147484887, 4102752873, 2147483650, 2147483648], "payload": "0000000000000000000000000000000000000000000000000000000000000000", "status": 5, "data": null, "chain_code": null, "label": "invalid point x25519 u=0"},
+{"seed": "alice", "alg": 0, "fn": 3, "option": 0, "path": [2147483692, 2147484885, 4102752873, 2147483648, 2147483648], "payload": "0579be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798", "status": 5, "data": null, "chain_code": null, "label": "invalid point secp256k1 tag 05"}
 ]
 }

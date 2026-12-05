@@ -233,6 +233,11 @@ public final class CaseGenerator {
                 "invalid point secp256k1 prefix"));
         out.add(new Case("alice", ED25519, FN_KEY_AGREEMENT, 0, new byte[32], ours(OPENPGP, alice, 0, 2, 0),
                 "invalid point x25519 u=0"));
+        // SEC1 tag 0x05 ("compact" in some libraries) is not an encoding the API accepts.
+        byte[] compact = Curves.SECP.getG().getEncoded(true).clone();
+        compact[0] = 5;
+        out.add(new Case("alice", SECP256K1, FN_KEY_AGREEMENT, 0, compact, ours(NOSTR, alice, 0, 0, 0),
+                "invalid point secp256k1 tag 05"));
         return out;
     }
 

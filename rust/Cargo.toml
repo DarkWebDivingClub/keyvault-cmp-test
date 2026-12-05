@@ -1,0 +1,12 @@
+[package]
+name = "keyvault-cmp-test"
+version = "0.2.0-dev"
+edition = "2021"
+description = "Rust runner of the KeyVault component test: replays the core through the Rust API"
+license = "GPL-3.0-only"
+publish = false
+
+# The candidate, by version from the registry: never a path or git dependency.
+[dev-dependencies]
+keyvault = { version = "=0.6.0", registry = "local" }
+serde_json = "1"
