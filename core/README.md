@@ -93,7 +93,7 @@ does not have) must say so explicitly per case, never skip silently.
 | SLIP-10 vectors 1 and 2, depth-5 row per curve, opened from the binary seed | 6 |
 | NIP-06 vectors at `m/44'/1237'/0'/0/0` | 2 |
 | Values from released versions: realm connector and channels, a Schnorr signature, SSH default | 6 |
-| Invalid peer points (P-256, secp256k1, X25519 u = 0): CRYPTO_FAILURE | 5 |
+| Invalid peer points (P-256, secp256k1 incl. SEC1 tag 0x05, X25519 u = 0): CRYPTO_FAILURE | 6 |
 
 ## Regenerating
 
