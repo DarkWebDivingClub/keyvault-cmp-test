@@ -20,7 +20,7 @@ public final class Vaults {
     public KeyVault of(String seedId) {
         return open.computeIfAbsent(seedId, id -> {
             Cast.Seed s = CaseGenerator.seed(id);
-            return factory.fromMnemonic(s.mnemonic(), s.passphrase());
+            return s.hasMnemonic() ? factory.fromMnemonic(s.mnemonic(), s.passphrase()) : factory.fromSeed(s.seed());
         });
     }
 

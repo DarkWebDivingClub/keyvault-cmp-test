@@ -55,6 +55,26 @@ public final class Cast {
     /** The characters, in a fixed order. */
     public static final List<Seed> CHARACTERS = List.of(ALICE, BOB, CAROL);
 
+    /** The published vectors' own seeds, opened from the binary seed (SLIP-10) or the mnemonic (NIP-06). */
+    public static final Seed SLIP10_TV1 = new Seed("slip10-tv1", null, null,
+            "000102030405060708090a0b0c0d0e0f", null, "SLIP-10 test vector 1");
+    public static final Seed SLIP10_TV2 = new Seed("slip10-tv2", null, null,
+            "fffcf9f6f3f0edeae7e4e1dedbd8d5d2cfccc9c6c3c0bdbab7b4b1aeaba8a5a2"
+                    + "9f9c999693908d8a8784817e7b7875726f6c696663605d5a5754514e4b484542", null, "SLIP-10 test vector 2");
+
+    /** Every seed the core uses, characters first. */
+    public static List<Seed> all() {
+        List<Seed> out = new java.util.ArrayList<>(CHARACTERS);
+        out.add(SLIP10_TV1);
+        out.add(SLIP10_TV2);
+        int i = 1;
+        for (Vectors.Nip06 v : Vectors.nip06()) {
+            out.add(new Seed("nip06-" + i++, v.mnemonic(), "",
+                    java.util.HexFormat.of().formatHex(bip39Seed(v.mnemonic(), "")), null, "NIP-06 test vector"));
+        }
+        return out;
+    }
+
     /** Who each character agrees keys with. */
     public static Seed peerOf(Seed s) {
         return s == ALICE ? BOB : ALICE;

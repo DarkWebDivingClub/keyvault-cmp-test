@@ -173,11 +173,73 @@ public final class CaseGenerator {
     }
 
     public static Cast.Seed seed(String id) {
-        return switch (id) {
-            case "alice" -> Cast.ALICE;
-            case "bob" -> Cast.BOB;
-            case "carol" -> Cast.CAROL;
-            default -> throw new IllegalArgumentException(id);
-        };
+        for (Cast.Seed s : SEEDS) {
+            if (s.id().equals(id)) {
+                return s;
+            }
+        }
+        throw new IllegalArgumentException(id);
+    }
+
+    private static final List<Cast.Seed> SEEDS = Cast.all();
+
+    /**
+     * Calls beyond the walk that the core also pins: the published vectors
+     * through the API, the values released versions produced, and invalid
+     * peer points.
+     */
+    public static List<Case> extras() {
+        List<Case> out = new ArrayList<>();
+        for (Vectors.Slip10Row row : Vectors.slip10()) {
+            if (row.path().length == 5) {
+                String id = row.seedHex().startsWith("0001") ? "slip10-tv1" : "slip10-tv2";
+                out.add(new Case(id, row.alg(), FN_GET_PUBLIC_KEY, 0, null, row.path(), "slip-10 " + row.title()));
+            }
+        }
+        for (int i = 1; i <= 2; i++) {
+            out.add(new Case("nip06-" + i, SECP256K1, FN_GET_PUBLIC_KEY, 0, null, standard(44, NOSTR, 0, 0, 0),
+                    "nip-06 vector " + i));
+        }
+        String loginXpub = "xpub6CUGRUonZSQ4TWtTMmzXdrXDtypWKiKrhko4egpiMZbpiaQL2jkwSB1icqYh2cfDfVxdx4df189oLKnC5fSwqPfgyP3hooxujYzAu3fDVmz";
+        int[] connector = realmConnector(7, loginXpub);
+        out.add(new Case("alice", SECP256K1, FN_GET_PUBLIC_KEY, 0, null, connector, "golden realm connector"));
+        for (String type : new String[]{"ssh", "gpg", "nostr"}) {
+            out.add(new Case("alice", SECP256K1, FN_GET_PUBLIC_KEY, 0, null, serviceChannel(connector, type, 0),
+                    "golden realm channel " + type));
+        }
+        byte[] counting = new byte[32];
+        for (int i = 0; i < 32; i++) {
+            counting[i] = (byte) i;
+        }
+        int alice = mangle("alice@atlanta.com");
+        out.add(new Case("alice", SECP256K1, FN_SIGN, OPT_SECP256K1_SCHNORR, counting,
+                ours(NOSTR, alice, 0, 0, 0), "golden schnorr"));
+        out.add(new Case("alice", ED25519, FN_GET_PUBLIC_KEY, 0, null, ours(SSH, 0, 0, 0, 0), "golden ssh default"));
+
+        int[] smime = ours(X509, alice, 0, X509_SMIME, 0);
+        byte[] offCurve = Curves.NIST.getG().getEncoded(false).clone();
+        offCurve[64] ^= 1;
+        out.add(new Case("alice", P256, FN_KEY_AGREEMENT, 0, offCurve, smime, "invalid point p-256 off curve"));
+        byte[] badPrefix = Curves.NIST.getG().getEncoded(true).clone();
+        badPrefix[0] = 5;
+        out.add(new Case("alice", P256, FN_KEY_AGREEMENT, 0, badPrefix, smime, "invalid point p-256 prefix"));
+        byte[] noPoint = new byte[32];
+        noPoint[31] = 5;
+        out.add(new Case("alice", SECP256K1, FN_KEY_AGREEMENT, 0, noPoint, ours(NOSTR, alice, 0, 0, 0),
+                "invalid point secp256k1 x-only"));
+        byte[] prefix04 = new byte[33];
+        prefix04[0] = 4;
+        out.add(new Case("alice", SECP256K1, FN_KEY_AGREEMENT, 0, prefix04, ours(NOSTR, alice, 0, 0, 0),
+                "invalid point secp256k1 prefix"));
+        out.add(new Case("alice", ED25519, FN_KEY_AGREEMENT, 0, new byte[32], ours(OPENPGP, alice, 0, 2, 0),
+                "invalid point x25519 u=0"));
+        return out;
+    }
+
+    /** Everything the core holds: the walk, then the extras. */
+    public static List<Case> core() {
+        List<Case> out = new ArrayList<>(all());
+        out.addAll(extras());
+        return out;
     }
 }
