@@ -28,7 +28,8 @@
         <surefire.version>3.5.2</surefire.version>
         <bouncycastle.version>1.80</bouncycastle.version>
         <bitcoinj.version>0.18-dwdc.1</bitcoinj.version>
-        <jackson.version>2.17.2</jackson.version>
+        <!-- The version nostr-java 2.4.2-dwdc.1 is built against, so it is not downgraded. -->
+        <jackson.version>2.18.1</jackson.version>
 
         <!-- Where the runner finds the core (cases and expected values). -->
         <core.dir>${project.basedir}/../core</core.dir>
@@ -47,6 +48,13 @@
             <artifactId>club.dwdc.keyvault.nostr</artifactId>
             <version>${keyvault.version}</version>
             <scope>test</scope>
+            <exclusions>
+                <!-- nostr-java brings a second Bouncy Castle; keep the one keyvault declares. -->
+                <exclusion>
+                    <groupId>org.bouncycastle</groupId>
+                    <artifactId>bcprov-jdk18on</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <!-- Oracles: libraries outside KeyVault that check its results. -->
@@ -61,6 +69,13 @@
             <artifactId>bitcoinj-core</artifactId>
             <version>${bitcoinj.version}</version>
             <scope>test</scope>
+            <exclusions>
+                <!-- One Bouncy Castle on the classpath: the jdk15to18 build keyvault declares. -->
+                <exclusion>
+                    <groupId>org.bouncycastle</groupId>
+                    <artifactId>bcprov-jdk18on</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <!-- Reading the core. -->
