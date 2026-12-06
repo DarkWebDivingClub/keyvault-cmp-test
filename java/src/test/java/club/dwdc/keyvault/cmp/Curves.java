@@ -115,7 +115,20 @@ public final class Curves {
     }
 
     /** P-256 ECDH by the JDK, x-coordinate; null if the peer point is not on the curve. */
+    /**
+     * API 0.6.0 section 5: a peer key is SEC1 compressed (33 bytes, tag 02 or
+     * 03) or uncompressed (65 bytes, tag 04). Checked here, not left to Bouncy
+     * Castle's decodePoint, which also takes X9.62 hybrid (06, 07).
+     */
+    static boolean sec1TagOk(byte[] peer) {
+        return (peer.length == 33 && (peer[0] == 2 || peer[0] == 3))
+                || (peer.length == 65 && peer[0] == 4);
+    }
+
     public static byte[] p256Agree(byte[] key, byte[] peer) {
+        if (!sec1TagOk(peer)) {
+            return null;
+        }
         ECPoint q;
         try {
             q = NIST.getCurve().decodePoint(peer).normalize();
@@ -146,6 +159,9 @@ public final class Curves {
             enc = new byte[33];
             enc[0] = 2;
             System.arraycopy(peer, 0, enc, 1, 32);
+        }
+        if (!sec1TagOk(enc)) {
+            return null;
         }
         try {
             ECPoint q = SECP.getCurve().decodePoint(enc);

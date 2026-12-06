@@ -19,7 +19,7 @@ runner:
 
 | Binding | Used by | Runner | Candidate |
 |---|---|---|---|
-| Java API, `Bip32KeyVault` | KeyMaster desktop, Android | `java/` | `club.dwdc:club.dwdc.keyvault.core:0.6.0` |
+| Java API, `Bip32KeyVault` | KeyMaster desktop, Android | `java/` | `club.dwdc:club.dwdc.keyvault.core:0.6.1` |
 | Java API, `RustKeyVault` (JNI) | Android, if the vault is swapped | `java/` | `club.dwdc:club.dwdc.keyvault.rust:0.6.0` (repo `keyvault-rs-jni`) |
 | Rust API, `keyvault` crate | Prime app, Rust consumers | `rust/` | `keyvault = "=0.6.0"` from the registry `local` |
 | Rust API on KeyOS | Passport Prime | device app | Mission 55 |
@@ -43,15 +43,17 @@ cd rust && cargo test --release           # replay core/ through the Rust API
 The Rust candidate comes from the Cargo registry named `local` (see
 `~/crate-registry/README.md` on the development host, until the area has
 an artifact registry); `rust/Cargo.lock` pins its checksum. The runner
-reports `core: 9516 cases, 650 run, 0 differ` with `--nocapture`.
+reports `core: 10284 cases, 655 run, 0 differ` with `--nocapture`.
 
 Every Java-runner test that takes a `KeyVaultFactory` runs once for
 `java` (`Bip32KeyVault`) and once for `rust-jni` (`RustKeyVault`); the
 oracles and the core writer use no factory and run once.
 
 The Java candidates come from the Maven repository by coordinate (today
-the local `~/.m2`). On 2026-12-05 the `0.6.0` jars there were rebuilt from
-the `v0.6.0` tag and compared class by class: they are the tag.
+the local `~/.m2`). The `0.6.1` jars there were installed on 2026-12-06
+from a clean worktree of the `v0.6.1` tag. (0.6.0 accepted a hybrid-encoded
+P-256 peer key, which this suite now refuses; 0.6.1 is the first Java
+release that passes it.)
 
 ## What the Java runner checks
 

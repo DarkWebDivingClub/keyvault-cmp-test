@@ -94,6 +94,7 @@ does not have) must say so explicitly per case, never skip silently.
 | NIP-06 vectors at `m/44'/1237'/0'/0/0` | 2 |
 | Values from released versions: realm connector and channels, a Schnorr signature, SSH default | 6 |
 | Invalid peer points (P-256, secp256k1 incl. SEC1 tag 0x05, X25519 u = 0): CRYPTO_FAILURE | 6 |
+| Every SEC1 tag byte 00–ff on a valid point: secp256k1 33 bytes, P-256 33 and 65 bytes; only 02/03 (33) and 04 (65) run | 768 |
 
 ## Regenerating
 

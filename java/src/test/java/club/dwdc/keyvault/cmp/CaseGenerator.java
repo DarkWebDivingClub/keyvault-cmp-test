@@ -238,6 +238,21 @@ public final class CaseGenerator {
         compact[0] = 5;
         out.add(new Case("alice", SECP256K1, FN_KEY_AGREEMENT, 0, compact, ours(NOSTR, alice, 0, 0, 0),
                 "invalid point secp256k1 tag 05"));
+        // Every tag byte on a valid point: only 02/03 (33 bytes) and 04 (65,
+        // P-256 only) are encodings the API takes. Catches the compact (05)
+        // and hybrid (06/07) forms some libraries accept, and any other.
+        byte[] secpG = Curves.SECP.getG().getEncoded(true);
+        byte[] nistG33 = Curves.NIST.getG().getEncoded(true);
+        byte[] nistG65 = Curves.NIST.getG().getEncoded(false);
+        for (int tag = 0; tag < 256; tag++) {
+            String t = String.format("%02x", tag);
+            out.add(new Case("alice", SECP256K1, FN_KEY_AGREEMENT, 0, retag(secpG, tag), ours(NOSTR, alice, 0, 0, 0),
+                    "peer tag " + t + " secp256k1 33"));
+            out.add(new Case("alice", P256, FN_KEY_AGREEMENT, 0, retag(nistG33, tag), smime,
+                    "peer tag " + t + " p-256 33"));
+            out.add(new Case("alice", P256, FN_KEY_AGREEMENT, 0, retag(nistG65, tag), smime,
+                    "peer tag " + t + " p-256 65"));
+        }
         return out;
     }
 
@@ -246,5 +261,11 @@ public final class CaseGenerator {
         List<Case> out = new ArrayList<>(all());
         out.addAll(extras());
         return out;
+    }
+
+    private static byte[] retag(byte[] point, int tag) {
+        byte[] p = point.clone();
+        p[0] = (byte) tag;
+        return p;
     }
 }
